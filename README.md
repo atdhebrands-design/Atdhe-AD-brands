@@ -15,7 +15,7 @@ Linku që dërgon app-i mbart ndryshimet pas versionit të publikuar: `#Emri~<ba
 ## Publikimi ("Publiko katalogun")
 
 1. Lexo koleksionin `art` të app-it dhe ruaje si `art.jsonl`.
-2. Shkarko çdo foto që ka id te fusha `im` (jo bosh, jo `-`) nga asetet e app-it në një dosje, me emrin `<id>.jpg`.
+2. Shkarko çdo foto që ka id te fusha `im` (jo bosh, jo `-`) nga asetet e app-it në një dosje, me emrin `<id>.jpg`. Mjafton për fotot e reja: ato që janë tashmë te `foto/<emri>-<8 shkronjat e para të id>.webp` nuk duhen më.
 3. `python3 mjete/publiko.py art.jsonl dosja-e-fotove pub.json` dhe kontrollo përmbledhjen.
 4. Commit dhe push në `main`.
 5. Shkruaj `pub.json` te dokumenti `cfg/pub` i app-it, që app-i ta dijë çfarë është publikuar.

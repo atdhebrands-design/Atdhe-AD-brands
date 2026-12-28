@@ -32,6 +32,9 @@ function who(){const h=location.hash.slice(1).replace(/-/g," ").trim();$("b").va
 /* link i ri = blerës i ri: fshi sasitë, tekstin dhe lidhjen e porosisë së mëparshme */
 function rst(){for(const k in Q)delete Q[k];rows.forEach(d=>d.querySelector("input").value=0);$("t").hidden=true;$("t").textContent="";$("o").value="";$("o").hidden=true;$("m").textContent="";const a=$("vl");if(a)a.remove();$("q").value="";$("ch").firstChild.click();who();scrollTo(0,0)}
 addEventListener("hashchange",rst);rst();
+/* faqja e ruajtur nga shfletuesi, ose e rihapur 10+ minuta pas dërgimit: nis nga zeroja */
+let hid=0;addEventListener("pageshow",e=>{if(e.persisted)rst()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(hid&&!$("o").hidden&&Date.now()-hid>6e5)rst()});
 $("s").onclick=()=>{const r=C.map((c,i)=>Q[i]?Q[i]+" x "+c[0]+(c[2]?" [pako]":"")+" = "+eu(Q[i]*c[1]):null).filter(Boolean);
 if(!r.length){$("m").textContent="Caktoni sasinë për të paktën një artikull.";return}
 const t="POROSI\nBlerësi: "+$("b").value.trim()+"\n"+r.join("\n")+"\nTOTALI: "+eu(sum());const o=$("o");o.value=t;o.hidden=false;o.select();

@@ -27,7 +27,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#242522;border-radius
 <script>
 var q=new URLSearchParams(location.hash.slice(1));
 var n=(q.get("n")||"").replace(/\D/g,""),m=(q.get("m")||"").replace(/[^A-Za-z0-9-]/g,"");
-var link=new URL("atdheindex.html",location.href.split("#")[0]).href+(m?"#"+m:"");
+var link=new URL("atdheindex.html",location.href.split("#")[0]).href+"?v="+Date.now().toString(36)+(m?"#"+m:"");
 var t="POROSIT A&D BRANDS ATDHEU\n"+link,e=encodeURIComponent(t);
 var chat=document.getElementById("chat"),fwd=document.getElementById("fwd"),copy=document.getElementById("copy");
 document.getElementById("msg").textContent=t;

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dërgo katalogun në Viber</title>
+<style>
+body{margin:0;background:#171816;color:#f2f1ec;font:18px/1.5 system-ui,Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:28px 18px}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#b5b3aa;margin:0 0 18px}
+a,button{display:block;box-sizing:border-box;width:100%;padding:17px;margin:0 0 12px;border-radius:14px;border:1px solid #45463f;background:#242522;color:#f2f1ec;font:inherit;text-align:center;text-decoration:none}
+.p{background:#6f4fd8;border-color:#6f4fd8;color:#fff;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#242522;border-radius:14px;padding:14px;font-family:inherit;font-size:15px;margin:0 0 18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Dërgo katalogun</h1>
+<p id="who"></p>
+<pre id="msg"></pre>
+<a class="p" id="chat" hidden>HAP BISEDËN NË VIBER</a>
+<a id="fwd">Zgjidh kontaktin në Viber</a>
+<button id="copy" type="button">Kopjo mesazhin</button>
+</main>
+<script>
+var q=new URLSearchParams(location.hash.slice(1));
+var n=(q.get("n")||"").replace(/\D/g,""),m=(q.get("m")||"").replace(/[^A-Za-z0-9-]/g,"");
+var link=new URL("atdheindex.html",location.href.split("#")[0]).href+(m?"#"+m:"");
+var t="POROSIT A&D BRANDS ATDHEU\n"+link,e=encodeURIComponent(t);
+var chat=document.getElementById("chat"),fwd=document.getElementById("fwd"),copy=document.getElementById("copy");
+document.getElementById("msg").textContent=t;
+document.getElementById("who").textContent=m.replace(/-/g," ")+(n?" · +"+n:"");
+fwd.href="viber://forward?text="+e;
+if(n){chat.hidden=false;chat.style.display="block";chat.href="viber://chat?number=%2B"+n+"&draft="+e}
+else{chat.style.display="none";fwd.className="p"}
+copy.onclick=function(){
+  function no(){copy.textContent="Mbaje shtypur mesazhin lart për ta kopjuar"}
+  try{navigator.clipboard.writeText(t).then(function(){copy.textContent="U kopjua ✓"},no)}catch(x){no()}
+};
+</script>
+</body>
+</html>

@@ -35,6 +35,9 @@ document.getElementById("who").textContent=m.replace(/-/g," ")+(n?" · +"+n:"");
 fwd.href="viber://forward?text="+e;
 if(n){chat.hidden=false;chat.style.display="block";chat.href="viber://chat?number=%2B"+n+"&draft="+e}
 else{chat.style.display="none";fwd.className="p"}
+/* fshin nga kujtesa e kopjimit porosinë e vjetër: aty vihet mesazhi i këtij blerësi */
+chat.onclick=fwd.onclick=function(){try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}};
+addEventListener("hashchange",function(){location.reload()});
 copy.onclick=function(){
   function no(){copy.textContent="Mbaje shtypur mesazhin lart për ta kopjuar"}
   try{navigator.clipboard.writeText(t).then(function(){copy.textContent="U kopjua ✓"},no)}catch(x){no()}

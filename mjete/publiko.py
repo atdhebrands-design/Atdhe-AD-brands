@@ -37,9 +37,11 @@ items = [c for d in docs for c in d["items"]]
 C, F, pub, missing = [], {}, [], []
 for c in items:
     u = c.get("u") or 0
-    price = c.get("pk") if u and c.get("pk") else c.get("p")
-    if not c.get("n") or not price:
+    price = (c.get("pk") if u and c.get("pk") else c.get("p")) or 0
+    if not c.get("n"):
         continue
+    # SKA STOK: 1 e shënuar, 0 e hequr me dorë, pa fushë = automatike kur s'ka çmim (njësoj si oos() te app-i)
+    out_of_stock = 1 if c.get("os") == 1 or (c.get("os") != 0 and not price) else 0
     im, name = c.get("im") or "", ""
     if im and im != "-":
         name = slug(c["n"]) + "-" + im[:8]
@@ -54,9 +56,9 @@ for c in items:
                 continue
     elif im != "-":
         name = next((s for s in map(slug, [c["n"]] + (c.get("al") or [])[::-1]) if os.path.exists(f"{foto}/{s}.webp")), "")
-    row = [c["n"], price, u if c.get("pk") else 0, c.get("b") or "", c.get("g") or ""]
-    C.append(row)
-    pub.append(row + [im])
+    row = [c["n"], price, u if c.get("pk") or not price else 0, c.get("b") or "", c.get("g") or ""]
+    C.append(row + [out_of_stock])
+    pub.append(row + [im, out_of_stock])
     if name:
         F[c["n"]] = name
 if missing:
@@ -72,4 +74,5 @@ json.dump({"v": V, "i": pub}, open(out, "w", encoding="utf-8"), ensure_ascii=Fal
 old, now = {c[0]: c for c in OLD}, {c[0]: c for c in C}
 print(f"Versioni {V}: {len(C)} artikuj, {len(F)} me foto")
 print("Të rinj:", [n for n in now if n not in old], "\nTë hequr:", [n for n in old if n not in now])
+print("SKA STOK:", [c[0] for c in C if c[5]])
 print("Çmime të ndryshuara:", [(n, old[n][1], now[n][1]) for n in now if n in old and old[n][1] != now[n][1]])

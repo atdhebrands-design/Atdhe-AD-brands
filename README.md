@@ -10,7 +10,9 @@ Katalogu i porosive që hapin blerësit (GitHub Pages).
 
 Burimi është app-i **Porositë** (artifact `2017ed49-94bd-46e8-9400-8433f6d81c57`), koleksioni `art`. Mos i ndrysho çmimet këtu me dorë.
 
-Linku që dërgon app-i mbart ndryshimet pas versionit të publikuar: `#Emri~<base64url JSON {v,p,r,x,a}>`. Nëse `v` nuk është i barabartë me `V`, faqja i injoron, sepse ka version më të ri. Fotot e reja dhe QR kodet kërkojnë publikim.
+Linku që dërgon app-i mbart ndryshimet pas versionit të publikuar: `#Emri~<base64url JSON {v,p,r,x,a,o}>`. Nëse `v` nuk është i barabartë me `V`, faqja i injoron, sepse ka version më të ri. Fotot e reja dhe QR kodet kërkojnë publikim.
+
+Artikujt me SKA STOK (të shënuar te app-i, ose pa çmim) shfaqen bardhezi dhe nuk mund të porositen.
 
 ## Publikimi ("Publiko katalogun")
 

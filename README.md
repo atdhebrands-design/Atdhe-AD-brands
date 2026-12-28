@@ -1,1 +1,21 @@
 # Atdhe-AD-brands
+
+Katalogu i porosive që hapin blerësit (GitHub Pages).
+
+- `atdheindex.html`: katalogu. Artikujt janë te `const C`, fotot te `const F`, versioni te `const V`.
+- `viber.html`: faqja që hap Viber me linkun e blerësit.
+- `foto/`: fotot e artikujve.
+
+## Nga vijnë të dhënat
+
+Burimi është app-i **Porositë** (artifact `2017ed49-94bd-46e8-9400-8433f6d81c57`), koleksioni `art`. Mos i ndrysho çmimet këtu me dorë.
+
+Linku që dërgon app-i mbart ndryshimet pas versionit të publikuar: `#Emri~<base64url JSON {v,p,r,x,a}>`. Nëse `v` nuk është i barabartë me `V`, faqja i injoron, sepse ka version më të ri. Fotot e reja dhe QR kodet kërkojnë publikim.
+
+## Publikimi ("Publiko katalogun")
+
+1. Lexo koleksionin `art` të app-it dhe ruaje si `art.jsonl`.
+2. Shkarko çdo foto që ka id te fusha `im` (jo bosh, jo `-`) nga asetet e app-it në një dosje, me emrin `<id>.jpg`.
+3. `python3 mjete/publiko.py art.jsonl dosja-e-fotove pub.json` dhe kontrollo përmbledhjen.
+4. Commit dhe push në `main`.
+5. Shkruaj `pub.json` te dokumenti `cfg/pub` i app-it, që app-i ta dijë çfarë është publikuar.

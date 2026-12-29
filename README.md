@@ -6,6 +6,10 @@ Katalogu i porosive që hapin blerësit (GitHub Pages).
 - `viber.html`: faqja që hap Viber me linkun e blerësit.
 - `foto/`: fotot e artikujve.
 
+## Ku shkojnë porositë
+
+"AUTORIZO POROSINË" e dërgon porosinë te funksioni `dergo_porosi` i projektit Supabase `adbrands-porosi`. Çelësi te faqja është publik: lejon vetëm dërgimin, jo leximin. App-i i lexon porositë te POROSI TË REJA. Nëse dërgimi dështon, blerësit i del Viber si rezervë.
+
 ## Nga vijnë të dhënat
 
 Burimi është app-i **Porositë** (artifact `2017ed49-94bd-46e8-9400-8433f6d81c57`), koleksioni `art`. Mos i ndrysho çmimet këtu me dorë.

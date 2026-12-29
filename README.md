@@ -4,6 +4,7 @@ Katalogu i porosive që hapin blerësit (GitHub Pages).
 
 - `atdheindex.html`: katalogu. Artikujt janë te `const C`, fotot te `const F`, versioni te `const V`.
 - `viber.html`: faqja që hap Viber me linkun e blerësit.
+- `logo.svg`: logoja në krye të katalogut (gold, për sfond vishnje).
 - `foto/`: fotot e artikujve.
 
 ## Ku shkojnë porositë

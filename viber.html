@@ -28,7 +28,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#242522;border-radius
 var q=new URLSearchParams(location.hash.slice(1));
 var n=(q.get("n")||"").replace(/\D/g,""),m=(q.get("m")||"").replace(/[^A-Za-z0-9-]/g,""),d=(q.get("d")||"").replace(/[^A-Za-z0-9_-]/g,"");
 var link=new URL("atdheindex.html",location.href.split("#")[0]).href+"?v="+Date.now().toString(36)+(m||d?"#"+m+(d?"~"+d:""):"");
-var t="POROSIT A&D BRANDS ATDHEU\n"+link,e=encodeURIComponent(t);
+var t="POROSIT A&D BRANDS ATDHEU\n👇 Shtyp këtu për ta hapur katalogun\n"+link,e=encodeURIComponent(t);
 var chat=document.getElementById("chat"),fwd=document.getElementById("fwd"),copy=document.getElementById("copy");
 document.getElementById("msg").textContent=t;
 document.getElementById("who").textContent=m.replace(/-/g," ")+(n?" · +"+n:"");

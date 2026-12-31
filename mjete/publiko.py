@@ -65,8 +65,10 @@ if missing:
     sys.exit("Mungojnë fotot (shkarkoji dhe provo përsëri):\n" + "\n".join(missing))
 
 V = datetime.datetime.now().strftime("%Y%m%d%H%M")
+names = {c["n"].lower() for c in items if c.get("n")}
+AL = sorted({a for c in items for a in (c.get("al") or []) if a.lower() not in names})
 js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-for pat, new in ((r"const C=\[\[.*?\]\],\$=", "const C=" + js(C) + ",$="), (r"const F=\{.*?\};", "const F=" + js(F) + ";"), (r'const V="[^"]*"', f'const V="{V}"')):
+for pat, new in ((r"const C=\[\[.*?\]\],\$=", "const C=" + js(C) + ",$="), (r"const F=\{.*?\};", "const F=" + js(F) + ";"), (r"const AL=\[.*?\];", "const AL=" + js(AL) + ";"), (r'const V="[^"]*"', f'const V="{V}"')):
     html, n = re.subn(pat, lambda m: new, html, count=1, flags=re.S)
     assert n == 1, pat
 open(page, "w", encoding="utf-8").write(html)

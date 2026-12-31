@@ -19,6 +19,10 @@ Linku që dërgon app-i mbart ndryshimet pas versionit të publikuar: `#Emri~<ba
 
 Artikujt me SKA STOK (të shënuar te app-i, ose pa çmim) shfaqen bardhezi dhe nuk mund të porositen.
 
+## SKA STOK i çastit
+
+App-i e shkruan gjendjen te tabela `gjendja` (Supabase, një rresht: `d = [[emri, 1/0]]`) pas çdo ndryshimi. Faqja e lexon në hapje, çdo minutë dhe para dërgimit të porosisë, prandaj vlen edhe për linqet e vjetra dhe QR kodet. Çelësi publik vetëm e lexon. Pa lidhje mbetet gjendja e publikuar te `C`.
+
 ## Publikimi ("Publiko katalogun")
 
 1. Lexo koleksionin `art` të app-it dhe ruaje si `art.jsonl`.

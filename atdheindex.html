@@ -35,12 +35,13 @@ const zoom=(src,t)=>{const o=el("div","zm"),g=el("img","");g.src=src;g.alt=t;o.a
 const el=(t,cl,tx)=>{const e=document.createElement(t);e.className=cl;if(tx)e.textContent=tx;return e};
 /* çmimi: copa e madhe pa €, pakoja e vogël. Porosia dhe totali llogariten gjithmonë nga çmimi i pakos (c[1]) */
 const e2=v=>(v%100?(v/100).toFixed(2):v/100)+"€",prc=c=>{const w=el("div","prc"),k=el("b","pcp",(c[1]/(c[2]||1)/100).toFixed(2));k.append(el("i","","copa"));w.append(k);if(c[2])w.append(el("span","pkp",e2(c[1])+" pako"));return w};
-const rows=C.map((c,i)=>{const d=el("div","it"),n=el("div","in");
+const mk=(c,i)=>{const d=el("div","it"),n=el("div","in");
 if(c[3])n.append(el("small","br",c[3]));n.append(el("b","",c[0]),el("small","",c[2]?"Pako 1/"+c[2]:"Copë"),...(c[5]?[el("b","ska","SKA STOK")]:[]),...(c[1]?[prc(c)]:c[5]?[]:[el("small","pz","Pa çmim")]));if(c[5])d.classList.add("so");const buy=c[1]&&!c[5];
-const s=el("div","st"),m=el("button","","−"),x=el("input",""),p=el("button","","+");x.type="number";x.min=0;x.inputMode="numeric";x.value=0;x.setAttribute("aria-label","Sasia në "+(c[2]?"pako":"copë")+": "+c[0]);
+const s=el("div","st"),m=el("button","","−"),x=el("input",""),p=el("button","","+");x.type="number";x.min=0;x.inputMode="numeric";x.value=Q[i]||0;x.setAttribute("aria-label","Sasia në "+(c[2]?"pako":"copë")+": "+c[0]);
 const set=v=>{OID="";Q[i]=Math.max(0,parseInt(v)||0);const t=sum();$("t").hidden=!t;$("t").textContent="Totali: "+eu(t)};
 m.onclick=()=>{set((Q[i]||0)-1);x.value=Q[i]};p.onclick=()=>{set((Q[i]||0)+1);x.value=Q[i]};x.oninput=()=>set(x.value);x.onfocus=()=>x.select();
-if(buy){s.append(m,x,p,el("span","nj",c[2]?"pako":"copë"));n.append(s)}const f=c[6],h=el(f?"button":"div","ph"+(f?"":" no"),f?"":(c[3]||c[0]).slice(0,1));if(f){const g=el("img","");g.loading="lazy";g.alt=c[0];g.src="foto/"+f+".webp";g.onerror=()=>{h.className="ph no";h.textContent=(c[3]||c[0]).slice(0,1);h.onclick=null};h.type="button";h.setAttribute("aria-label","Zmadho foton: "+c[0]);h.onclick=()=>zoom(g.src,c[0]);h.append(g)}d.append(h,n);$("l").append(d);return d});
+if(buy){s.append(m,x,p,el("span","nj",c[2]?"pako":"copë"));n.append(s)}const f=c[6],h=el(f?"button":"div","ph"+(f?"":" no"),f?"":(c[3]||c[0]).slice(0,1));if(f){const g=el("img","");g.loading="lazy";g.alt=c[0];g.src="foto/"+f+".webp";g.onerror=()=>{h.className="ph no";h.textContent=(c[3]||c[0]).slice(0,1);h.onclick=null};h.type="button";h.setAttribute("aria-label","Zmadho foton: "+c[0]);h.onclick=()=>zoom(g.src,c[0]);h.append(g)}d.append(h,n);return d};
+const rows=C.map((c,i)=>{const d=mk(c,i);$("l").append(d);return d});
 function flt(){const v=$("q").value.toLowerCase();rows.forEach((d,i)=>d.style.display=(!G||C[i][4]===G)&&(C[i][0]+" "+C[i][3]).toLowerCase().includes(v)?"":"none")}
 $("q").oninput=flt;
 [["","Të gjitha"],["ush","Ushqimore"],["jou","Joushqimore"],["pij","Pijet"]].forEach(([k,l])=>{const b=el("button",k?"":"on",l);b.onclick=()=>{G=k;[...$("ch").children].forEach(y=>y.className=y===b?"on":"");flt()};$("ch").append(b)});
@@ -55,9 +56,18 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.no
 /* porosia shkon drejt te app-i Porositë përmes kutisë postare; Viber mbetet rezervë */
 const BOX="https://bmnqvfzenaoaocvdmauw.supabase.co/rest/v1/rpc/dergo_porosi",KEY="sb_publishable_Te8cflow2pqzf8CbF3Hp6A_21BncIhe";
 let busy=false;
+/* SKA STOK i çastit: app-i e shkruan te tabela `gjendja`; faqja e lexon në hapje, çdo minutë dhe para dërgimit. Pa lidhje mbetet gjendja e faqes. */
+const live=async()=>{const off=[],ac=new AbortController(),t=setTimeout(()=>ac.abort(),5000);
+try{const r=await fetch(BOX.replace("rpc/dergo_porosi","gjendja?id=eq.1&select=d"),{cache:"no-store",signal:ac.signal,headers:{apikey:KEY}}),j=r.ok?await r.json():[],L=j[0]&&Array.isArray(j[0].d)?j[0].d:[],M=new Map(L.map(a=>[String(a[0]).toLowerCase(),a[1]?1:0]));
+C.forEach((c,i)=>{const o=M.get(c[0].toLowerCase());if(o===undefined||o===c[5])return;c[5]=o;if(o&&Q[i]){off.push(c[0]);delete Q[i];OID=""}const d=mk(c,i);rows[i].replaceWith(d);rows[i]=d});
+flt();const s=sum();$("t").hidden=!s;$("t").textContent=s?"Totali: "+eu(s):""}catch(e){}clearTimeout(t);return off};
+const offs=l=>{const m=$("m");m.textContent=(l.length===1?"Ky artikull nuk ka më stok dhe u hoq nga porosia: ":"Këta artikuj nuk kanë më stok dhe u hoqën nga porosia: ")+l.join(", ")+". Kontrolloni porosinë dhe shtypni përsëri AUTORIZO POROSINË.";m.scrollIntoView({block:"center"})};
+const tick=async()=>{if(busy||SENT||document.hidden||!$("o").hidden||$("l").contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;const l=await live();if(l.length)offs(l)};
+tick();setInterval(tick,60000);document.addEventListener("visibilitychange",tick);
 const uid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return[...b].map((x,i)=>([4,6,8,10].includes(i)?"-":"")+x.toString(16).padStart(2,"0")).join("")};
 const lock=v=>{$("l").inert=v;$("b").disabled=v};
 $("s").onclick=async()=>{if(busy)return;if(SENT){rst();return}
+if(sum()){busy=true;$("s").disabled=true;$("s").textContent="Po dërgohet…";const l=await live();busy=false;$("s").disabled=false;$("s").textContent="AUTORIZO POROSINË";if(l.length){offs(l);return}}
 const its=C.map((c,i)=>Q[i]?[c[0],Q[i],c[2]?1:0,c[1]]:null).filter(Boolean),b=$("b").value.trim(),m=$("m");
 if(!its.length){m.textContent="Caktoni sasinë për të paktën një artikull.";m.scrollIntoView({block:"center"});return}
 if(!b){m.textContent="Shkruani emrin e marketit.";$("b").focus();return}

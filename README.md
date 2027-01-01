@@ -4,7 +4,7 @@ Katalogu i porosive që hapin blerësit (GitHub Pages).
 
 - `atdheindex.html`: katalogu. Artikujt janë te `const C`, fotot te `const F`, versioni te `const V`.
 - `viber.html`: faqja që hap Viber me linkun e blerësit.
-- `printo.html`: faqja që e printon fletëporosinë. App-i e dërgon fletën pas `#` (base64url JSON, nuk shkon te serveri).
+- `printo.html`: fletëporosia si A4. App-i e dërgon fletën pas `#` (base64url JSON, nuk shkon te serveri). `?m=p` printon menjëherë, `?m=v` vetëm shikim, `?m=s` dërgim në Viber (PDF me ndarje, ose tekst te biseda e blerësit). PDF-ja bëhet me `jspdf.umd.min.js` (jsPDF 2.5.1, MIT); paraqitja duhet të mbetet njësoj me `pdf()` të app-it.
 - `logo.svg`: logoja në krye të katalogut (gold, për sfond vishnje).
 - `foto/`: fotot e artikujve.
 

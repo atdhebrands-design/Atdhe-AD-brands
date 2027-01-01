@@ -8,10 +8,14 @@
 <title>Fletëporosi</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#000;font:14px/1.4 Arial,Helvetica,sans-serif}
-nav{display:flex;gap:10px;padding:12px;background:#4a0a1e;position:sticky;top:0}
-nav button{flex:1;padding:16px;border:0;border-radius:12px;background:#d9ae5b;color:#3a0816;font:700 18px Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:18px 14px}
+html{background:#d5d3cd}
+body{margin:0;color:#000;font:14px/1.4 Arial,Helvetica,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#4a0a1e;position:sticky;top:0;z-index:2}
+nav button,nav a{flex:1 1 45%;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border:0;border-radius:12px;background:#d9ae5b;color:#3a0816;font:700 16px/1.2 Arial,sans-serif;text-decoration:none}
+nav .v{background:#6f4fd8;color:#fff}nav .w{flex-basis:100%}nav [hidden]{display:none}
+nav p{flex:1 0 100%;margin:0;color:#f3d592;font-size:14px;text-align:center}nav p:empty{display:none}
+main{width:794px;min-height:1123px;margin:0 auto;padding:50px 56px;background:#fff;display:flex;flex-direction:column}
+main.x{width:auto;min-height:0;padding:24px;display:block}
 header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}
 header p{margin:0 0 5px}header div+div{text-align:right;flex:none}
 h1{font-size:20px;margin:0 0 4px}
@@ -25,20 +29,35 @@ tbody tr:last-child td{border-bottom:1.5px solid #000}
 .n{display:flex;justify-content:space-between;gap:40px;margin-top:80px;text-align:center;font-size:12px}
 .n div{flex:0 1 38%;border-top:1px solid #000;padding-top:5px}
 .e{font-size:11px;margin-top:22px}
-q{display:block;margin:34px auto 0;max-width:600px;border:3px double #4a0a1e;border-radius:10px;padding:14px;text-align:center;color:#4a0a1e;font:italic 18px Georgia,"Times New Roman",serif;quotes:"\201c" "\201d"}
-@media(max-width:600px){@media screen{main{padding:14px 8px}table{font-size:11px}th,td{padding:5px 2px}}}
+q{display:block;width:600px;max-width:100%;margin:auto auto 0;border:3px double #4a0a1e;border-radius:10px;padding:14px;text-align:center;color:#4a0a1e;font:italic 18px Georgia,"Times New Roman",serif;quotes:"\201c" "\201d";position:relative;top:0}
+.sp{height:34px;flex:none}
 @page{size:A4;margin:13mm 14mm}
-@media print{nav{display:none}main{max-width:none;padding:0}}
+@media print{html{background:#fff}nav{display:none}main{width:auto;min-height:0;padding:0;display:block;zoom:1!important}}
 </style>
 </head>
 <body>
-<nav><button id="p" type="button">🖨 PRINTO</button></nav>
+<nav><button id="sh" class="v w" type="button">📲 DËRGO FLETËN NË VIBER (PDF)</button><a id="ch" class="v" hidden>💬 Biseda e blerësit (tekst)</a><button id="p" type="button">🖨 PRINTO</button><p id="i" role="status"></p></nav>
 <main id="m"></main>
+<script src="jspdf.umd.min.js"></script>
 <script>
-/* Fletëporosia vjen nga app-i Porositë te pjesa pas # e linkut: ajo nuk dërgohet te asnjë server. */
+/* ?m=p printon menjëherë (edhe pa m), ?m=v vetëm shikim, ?m=s dërgim në Viber.
+   Fletëporosia vjen nga app-i Porositë te pjesa pas # e linkut: ajo nuk dërgohet te asnjë server. */
 var M=document.getElementById("m");
 function el(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e}
 function row(p,l,v){var x=el("p",null,p);el("b",l+" ",x);x.append(v)}
+/* e njëjta fletë si te "RUAJ PDF" i app-it */
+function mkpdf(x){var d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),y=27,R={align:"right"},C={align:"center"};
+  function B(s){d.setFont("helvetica","bold");if(s)d.setFontSize(s)}function N(s){d.setFont("helvetica","normal");if(s)d.setFontSize(s)}
+  B(16);d.text("FLETËPOROSI",195,20,R);N(10);d.text("Nr.: "+x.no,195,27,R);d.text("Data: "+x.d,195,32,R);if(x.w)d.text(x.w,195,37,R);if(x.l){d.setFontSize(8);d.text(x.l,195,42,R);d.setFontSize(10)}
+  B();d.text("Shitësi:",15,20);N();d.text(x.s,34,20);B();d.text("Blerësi:",15,y);N();d.text(x.c,34,y);if(x.b){y+=5;d.text(x.b,34,y)}if(x.h){y+=5;d.text("Tel: "+x.h,34,y)}
+  y=Math.max(y,x.l?42:x.w?37:32)+12;
+  function hd(){B(9);d.text("Nr.",15,y);d.text("Artikulli",22,y);[["Sasia",100],["Çm. bazë",122],["Zbritja",142],["Çmimi",164],["Vlera (EUR)",195]].forEach(function(a){d.text(a[0],a[1],y,R)});y+=2;d.line(15,y,195,y);y+=6;N()}
+  hd();x.i.forEach(function(i,k){var l=d.splitTextToSize(i[0],64),h=Math.max(1,l.length)*4.4+2.6;if(y+h>280){d.addPage();y=20;hd()}N(9);d.text(String(k+1),15,y);d.text(l,22,y);d.text(i[1],100,y,R);d.text(i[2],122,y,R);if(i[3]!=="-"){d.setTextColor(22,163,74);B();d.text(i[3],142,y,R);N();d.setTextColor(0,0,0)}else d.text("-",142,y,R);d.text(i[4],164,y,R);d.text(i[5],195,y,R);y+=h});
+  if(y>270){d.addPage();y=20}d.line(15,y-3,195,y-3);y+=4;B(12);d.text("TOTALI: "+x.t+" EUR",195,y,R);if(x.p){y+=6;d.setFontSize(10);d.text(x.p,195,y,R)}
+  if(y>228){d.addPage();y=20}y+=34;d.setLineWidth(.3);d.line(15,y,85,y);d.line(125,y,195,y);N(9);d.text("Nënshkrimi i shitësit",50,y+5,C);d.text("Nënshkrimi i blerësit",160,y+5,C);d.setFontSize(8);d.text(x.s,50,y+10,C);d.text(x.c,160,y+10,C);
+  if(x.e&&x.e.length){y+=20;if(y>262){d.addPage();y=20}B(8);d.text("Historiku i ndryshimeve",15,y);N();x.e.forEach(function(e){var l=d.splitTextToSize(e,180);y+=5;if(y+l.length*3.5>270){d.addPage();y=20}d.text(l,15,y);y+=(l.length-1)*3.5});if(y>272)d.addPage()}
+  if(x.q){d.setTextColor(74,10,30);d.setDrawColor(74,10,30);d.setLineWidth(.6);d.roundedRect(25,276,160,16,3,3,"S");d.setLineWidth(.25);d.roundedRect(26.3,277.3,157.4,13.4,2.1,2.1,"S");d.setFont("times","bold");d.setFontSize(40);d.text("\u201c",30,290);d.text("\u201d",180,290,R);d.setFont("times","italic");d.setFontSize(13.5);var l=d.splitTextToSize(x.q,118);if(l.length>1){d.setFontSize(12);l=d.splitTextToSize(x.q,118)}d.text(l,105,285.5-(l.length-1)*2.5,{align:"center",lineHeightFactor:1.18})}
+  return d.output("blob")}
 try{
   var d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)})));
   document.title="Fletporosi-"+String(d.no).replace(/[\/\\]/g,"-");
@@ -51,10 +70,23 @@ try{
   var f=el("div",null,M,"f");el("b","TOTALI: "+d.t+" EUR",el("p",null,f,"t"));if(d.p)el("p",d.p,f,"t");
   var n=el("div",null,f,"n");[["Nënshkrimi i shitësit",d.s],["Nënshkrimi i blerësit",d.c]].forEach(function(x){var y=el("div",x[0],n);el("br",null,y);y.append(x[1])});
   if(d.e&&d.e.length){var z=el("div",null,M,"e");el("b","Historiku i ndryshimeve",z);d.e.forEach(function(x){el("div",x,z)})}
-  if(d.q)el("q",d.q,M);
+  if(d.q){el("div",null,M,"sp");el("q",d.q,M)}
   document.getElementById("p").onclick=function(){print()};
-  addEventListener("load",function(){setTimeout(function(){print()},300)});
-}catch(e){document.querySelector("nav").hidden=true;document.querySelector("nav").style.display="none";M.textContent="Fletëporosia nuk u hap. Kthehu te app-i Porositë dhe shtyp përsëri PRINTO."}
+  var md=new URLSearchParams(location.search).get("m")||"p",I=document.getElementById("i"),sh=document.getElementById("sh"),ch=document.getElementById("ch");
+  /* fleta A4 zvogëlohet sa gjerësia e ekranit; me dy gishta zmadhohet */
+  function fit(){M.style.zoom=Math.min(1,document.documentElement.clientWidth/794)}fit();addEventListener("resize",fit);
+  if(md==="s")I.textContent="Shtyp butonin, zgjidh Viber dhe pastaj blerësin: "+d.c;
+  var nr=String(d.v||"").replace(/\D/g,"");
+  if(nr){ch.hidden=false;ch.href="viber://chat?number=%2B"+nr+"&draft="+encodeURIComponent("FLETËPOROSI "+d.no+" · "+d.d+"\nShitësi: "+d.s+"\nBlerësi: "+d.c+"\n"+d.i.map(function(i,k){return(k+1)+". "+i[0]+" - "+i[1]+" × "+i[4]+" = "+i[5]+" €"}).join("\n")+"\nTOTALI: "+d.t+" €"+(d.p?"\n"+d.p:""))}
+  /* PDF-ja bëhet këtu në telefon, para se të shtypet butoni: ndarja lejohet vetëm menjëherë pas prekjes */
+  var F=null;try{F=new File([mkpdf(d)],document.title+".pdf",{type:"application/pdf"})}catch(x){}
+  sh.onclick=function(){
+    if(!F){I.textContent="PDF-ja nuk u krijua. Rifresko faqen dhe provo përsëri.";return}
+    if(navigator.canShare&&navigator.canShare({files:[F]})){navigator.share({files:[F],title:document.title}).then(function(){I.textContent="✓ Fleta u dha për dërgim."},function(x){I.textContent=x&&x.name==="AbortError"?"Dërgimi u anulua.":"Nuk u hap dërgimi. Provo përsëri."});return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(F);a.download=F.name;a.click();I.textContent="Ky shfletues nuk dërgon dot direkt. PDF-ja u shkarkua: bashkëngjite në Viber."
+  };
+  if(md==="p")addEventListener("load",function(){setTimeout(function(){print()},300)});
+}catch(e){M.className="x";document.querySelector("nav").style.display="none";M.textContent="Fletëporosia nuk u hap. Kthehu te app-i Porositë dhe shtyp përsëri PRINTO."}
 addEventListener("hashchange",function(){location.reload()});
 </script>
 </body>

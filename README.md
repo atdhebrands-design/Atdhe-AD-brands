@@ -26,6 +26,10 @@ Artikujt me SKA STOK (të shënuar te app-i, ose pa çmim) shfaqen bardhezi, bie
 
 App-i e shkruan gjendjen te tabela `gjendja` (Supabase, një rresht: `d = [[emri, 1/0]]`) pas çdo ndryshimi. Faqja e lexon në hapje, çdo minutë dhe para dërgimit të porosisë, prandaj vlen edhe për linqet e vjetra dhe QR kodet. Çelësi publik vetëm e lexon. Pa lidhje mbetet gjendja e publikuar te `C`.
 
+## Pa çmime për një blerës ("Ndalo katalogun")
+
+App-i e shkruan emrin e linkut te tabela `pa_cmime` (Supabase). Faqja pyet funksionin `pa_cmime_po` vetëm për emrin e linkut të vet; kur përgjigjja është `true`, çmimet dhe totali nuk shfaqen, por porosia dërgohet si zakonisht. Kjo është vetëm fshehje në pamje: çmimet mbeten te kodi i faqes.
+
 ## Publikimi ("Publiko katalogun")
 
 1. Lexo koleksionin `art` të app-it dhe ruaje si `art.jsonl`.

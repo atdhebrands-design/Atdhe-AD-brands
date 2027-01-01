@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Fletëporosi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:14px/1.4 Arial,Helvetica,sans-serif}
+nav{display:flex;gap:10px;padding:12px;background:#4a0a1e;position:sticky;top:0}
+nav button{flex:1;padding:16px;border:0;border-radius:12px;background:#d9ae5b;color:#3a0816;font:700 18px Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}
+header p{margin:0 0 5px}header div+div{text-align:right;flex:none}
+h1{font-size:20px;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 4px;text-align:right;white-space:nowrap}
+th{border-bottom:1.5px solid #000}tr{break-inside:avoid}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+tbody tr:last-child td{border-bottom:1.5px solid #000}
+.t{text-align:right;font-weight:700;margin:10px 0 0}.t b{font-size:18px}
+.f{break-inside:avoid}
+.n{display:flex;justify-content:space-between;gap:40px;margin-top:80px;text-align:center;font-size:12px}
+.n div{flex:0 1 38%;border-top:1px solid #000;padding-top:5px}
+.e{font-size:11px;margin-top:22px}
+q{display:block;margin:34px auto 0;max-width:600px;border:3px double #4a0a1e;border-radius:10px;padding:14px;text-align:center;color:#4a0a1e;font:italic 18px Georgia,"Times New Roman",serif;quotes:"\201c" "\201d"}
+@media(max-width:600px){@media screen{main{padding:14px 8px}table{font-size:11px}th,td{padding:5px 2px}}}
+@page{size:A4;margin:13mm 14mm}
+@media print{nav{display:none}main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<nav><button id="p" type="button">🖨 PRINTO</button></nav>
+<main id="m"></main>
+<script>
+/* Fletëporosia vjen nga app-i Porositë te pjesa pas # e linkut: ajo nuk dërgohet te asnjë server. */
+var M=document.getElementById("m");
+function el(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e}
+function row(p,l,v){var x=el("p",null,p);el("b",l+" ",x);x.append(v)}
+try{
+  var d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)})));
+  document.title="Fletporosi-"+String(d.no).replace(/[\/\\]/g,"-");
+  var h=el("header",null,M),a=el("div",null,h),b=el("div",null,h);
+  row(a,"Shitësi:",d.s);row(a,"Blerësi:",d.c);if(d.b)el("p",d.b,a);if(d.h)el("p","Tel: "+d.h,a);
+  el("h1","FLETËPOROSI",b);el("div","Nr.: "+d.no,b);el("div","Data: "+d.d,b);if(d.w)el("div",d.w,b);if(d.l)el("div",d.l,b).style.fontSize="11px";
+  var t=el("table",null,M),r=el("tr",null,el("thead",null,t)),B=el("tbody",null,t);
+  ["Nr.","Artikulli","Sasia","Çm. bazë","Zbritja","Çmimi","Vlera (EUR)"].forEach(function(x){el("th",x,r)});
+  d.i.forEach(function(i,k){var q=el("tr",null,B);[k+1].concat(i).forEach(function(x){el("td",x,q)})});
+  var f=el("div",null,M,"f");el("b","TOTALI: "+d.t+" EUR",el("p",null,f,"t"));if(d.p)el("p",d.p,f,"t");
+  var n=el("div",null,f,"n");[["Nënshkrimi i shitësit",d.s],["Nënshkrimi i blerësit",d.c]].forEach(function(x){var y=el("div",x[0],n);el("br",null,y);y.append(x[1])});
+  if(d.e&&d.e.length){var z=el("div",null,M,"e");el("b","Historiku i ndryshimeve",z);d.e.forEach(function(x){el("div",x,z)})}
+  if(d.q)el("q",d.q,M);
+  document.getElementById("p").onclick=function(){print()};
+  addEventListener("load",function(){setTimeout(function(){print()},300)});
+}catch(e){document.querySelector("nav").hidden=true;document.querySelector("nav").style.display="none";M.textContent="Fletëporosia nuk u hap. Kthehu te app-i Porositë dhe shtyp përsëri PRINTO."}
+addEventListener("hashchange",function(){location.reload()});
+</script>
+</body>
+</html>

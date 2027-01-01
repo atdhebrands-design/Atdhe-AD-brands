@@ -9,6 +9,8 @@ Katalogu i porosive që hapin blerësit (GitHub Pages).
 
 ## Ku shkojnë porositë
 
+Blerësi shtyp "SHIH POROSINË TËNDE", sheh krejt porosinë në një listë (klasa `rv` te `body`) dhe vetëm aty del "AUTORIZO POROSINË".
+
 "AUTORIZO POROSINË" e dërgon porosinë te funksioni `dergo_porosi` i projektit Supabase `adbrands-porosi`. Çelësi te faqja është publik: lejon vetëm dërgimin, jo leximin. App-i i lexon porositë te POROSI TË REJA. Nëse dërgimi dështon, blerësit i del Viber si rezervë.
 
 ## Nga vijnë të dhënat
